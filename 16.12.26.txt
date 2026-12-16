@@ -1,0 +1,181 @@
+1.The Robot Communication System
+
+Concepts: Recursive number system conversion.
+
+Problem Statement
+
+An engineering student named Aakash develops a robot that communicates using a language consisting of only two symbols, 0 and 1. Unfortunately, the robot's control application accepts instructions in the standard decimal number system.
+
+To establish communication between the application and the robot, Aakash needs a translation module that repeatedly separates the given number into smaller values and generates its corresponding binary representation.
+
+Write a Java program to implement the translation module using recursion.
+
+Input Format
+
+A single non-negative integer N representing the decimal instruction.
+
+Output Format
+
+Print its equivalent binary representation.
+
+Sample Input 1
+
+10
+
+Sample Output 1
+
+1010
+
+Sample Input 2
+
+25
+
+Sample Output 2
+
+11001
+
+Sample Input 3
+
+32
+
+Sample Output 3
+
+100000
+
+Constraints
+
+0 ≤ N ≤ 10⁹
+
+Define a recursive function convertToBinary(int n).
+
+Loops, arrays and built-in number conversion methods are not allowed.
+
+
+program
+
+import java.util.*;
+class Main {
+    static void  convertToBinary(int n){
+        if(n==0){
+            return;
+        }
+       binary(n/2);
+        int ldigit=n%2;
+        System.out.println(ldigit);
+    }
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+
+        if(n==0)
+            System.out.println(0);
+        else 
+            convertToBinary(n);
+        
+    }
+}
+
+output 
+
+10   
+  
+1
+0
+1
+0
+
+0  <---input
+0  <---output
+
+
+2. The Mountain Climbing Challenge
+
+Concepts: Multiple recursive calls and memoization.
+
+Problem Statement
+
+An adventure club organizes a mountain climbing competition where participants must reach the top of a staircase containing N steps. To make the competition interesting, participants are allowed to climb either one step or two steps during each movement.
+
+Two climbing sequences are considered different if the order of their movements differs. For example, climbing one step followed by two steps is considered different from climbing two steps followed by one step.
+
+The event coordinator, Sneha, wants to determine the total number of possible climbing sequences for a given staircase.
+
+Write a Java program to calculate the number of possible sequences using recursion.
+
+Input Format
+
+A single integer N representing the number of steps.
+
+Output Format
+
+Print the total number of possible climbing sequences.
+
+Sample Input 1
+
+3
+
+Sample Output 1
+
+3
+
+Sample Input 2
+
+5
+
+Sample Output 2
+
+8
+
+Sample Input 3
+
+7
+
+Sample Output 3
+
+21
+
+Constraints
+
+1 ≤ N ≤ 45
+
+Define a recursive function countWays(int n).
+
+Use memoization to avoid repeated calculations.
+
+Expected time complexity: O(N).
+
+program
+
+import java.util.*;
+public class Main {
+    static int countWays(int n,int arr[]){
+        if(n==0)
+            return 1;
+        
+        if(n<0)
+            return 0;
+        
+      if(arr[n]!=-1){
+            return arr[n];
+        }
+         int a=countWays(n-1,arr);
+        int b=countWays(n-2,arr);
+        arr[n]=a+b;
+        return arr[n];
+    }
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int arr[] = new int[n + 1];
+        Arrays.fill(arr, -1);
+        System.out.println(countWays(n, arr));
+    }
+}
+
+output
+
+7
+21
+
+4
+5
