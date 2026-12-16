@@ -63,15 +63,13 @@ class Main {
         int ldigit=n%2;
         System.out.println(ldigit);
     }
-    public static void main(String[] args) {
+    public static void main(String[] args){
         Scanner sc=new Scanner(System.in);
         int n=sc.nextInt();
-
         if(n==0)
             System.out.println(0);
         else 
             convertToBinary(n);
-        
     }
 }
 
@@ -151,10 +149,8 @@ public class Main {
     static int countWays(int n,int arr[]){
         if(n==0)
             return 1;
-        
         if(n<0)
             return 0;
-        
       if(arr[n]!=-1){
             return arr[n];
         }
@@ -166,9 +162,9 @@ public class Main {
     public static void main(String[] args){
         Scanner sc = new Scanner(System.in);
         int n = sc.nextInt();
-        int arr[] = new int[n + 1];
-        Arrays.fill(arr, -1);
-        System.out.println(countWays(n, arr));
+        int arr[] = new int[n+1];
+        Arrays.fill(arr,-1);
+        System.out.println(countWays(n,arr));
     }
 }
 
