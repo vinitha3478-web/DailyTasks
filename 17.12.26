@@ -79,3 +79,76 @@ output
 300
 2
 900
+
+2)
+
+Missing Number:
+
+The Museum's Missing Artifact
+
+Problem Statement
+
+An international museum managed by Dr. Elizabeth receives a collection of historical artifacts numbered consecutively from 1 to N. During transportation, exactly one artifact disappears from the collection.
+
+The remaining artifacts arrive in an unordered arrangement, making it difficult for the museum assistant, Naveen, to identify the missing artifact by manually examining the identification numbers.
+
+The museum director confirms that none of the remaining identification numbers are duplicated and every number belongs to the original collection.
+
+Given the original collection size and the identification numbers of the received artifacts, help Naveen identify the missing artifact.
+
+Input Format
+
+The first line contains N, the original number of artifacts.
+
+The second line contains N − 1 distinct identification numbers.
+
+Output Format
+
+Print the missing artifact identification number.
+
+Sample Input 1:
+5
+1 2 4 5
+
+Sample Output 1:
+3
+
+Sample Input 2:
+6
+6 1 2 3 4
+
+Sample Output 2:
+5
+
+Sample Input 3:
+4
+2 3 4
+
+Sample Output 3:
+1
+
+program:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n-1];
+        int sum=0;
+        for(int i=0;i<n-1;i++){
+            arr[i]=sc.nextInt();
+            sum=sum+arr[i];
+        }
+        int total=n*(n+1)/2;
+        int missing=total-sum;
+        System.out.println(missing);
+    }
+}
+
+output
+
+5
+1 2 4 5
+3
+
