@@ -1,0 +1,309 @@
+18/12/26 HW TASK
+
+1)
+
+The Historical Temperature Investigation
+
+Problem Statement
+
+Meteorologists Robert, Nandhini, and Stephen collect daily temperature readings from a remote research station.
+
+During their investigation, they decide to calculate how long each researcher must wait before experiencing a temperature strictly higher than the temperature recorded on a particular day.
+
+The waiting period is measured in days. If no warmer day occurs during the remaining observation period, the waiting period for that day must be recorded as zero.
+
+Given the temperature records in chronological order, generate the waiting period report for every recorded day.
+
+Input Format
+
+The first line contains an integer N representing the number of recorded days.
+
+The second line contains N temperature readings.
+
+Output Format
+
+Print N integers representing the waiting period for the next strictly warmer day.
+
+Sample Input 1:
+8
+73 74 75 71 69 72 76 73
+
+Sample Output 1:
+1 1 4 2 1 1 0 0
+
+Sample Input 2:
+4
+30 40 50 60
+
+Sample Output 2:
+1 1 1 0
+
+Sample Input 3:
+4
+60 50 40 30
+
+Sample Output 3:
+0 0 0 0
+
+Constraints
+
+1 ≤ N ≤ 10⁵
+
+−100 ≤ arr[i] ≤ 100
+
+Equal temperatures do not qualify as warmer days.
+
+Expected time complexity: O(N).
+
+Expected auxiliary space complexity: O(N).
+
+program:
+
+
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+            arr[i]=sc.nextInt();
+        int []res=new int[n];
+        for(int i=0;i<n;i++){
+            int count=0;
+            for(int j=i+1;j<n;j++){
+                if(arr[j]>arr[i]){
+                    count=j-i;
+                    break;
+                }
+            }
+            res[i]=count;
+        }
+        for(int i=0;i<n;i++)
+        System.out.print(res[i]+" ");
+    }
+}
+
+output
+
+8
+73 74 75 71 69 72 76 73
+1 1 4 2 1 1 0 0 
+
+2)
+
+The Robot's Warehouse Exploration
+
+Concepts: Spiral matrix traversal and boundary management.
+
+Problem Statement
+
+A logistics company develops an automated robot under the supervision of engineers Ethan and Vaishnavi. The robot is responsible for collecting packages from a rectangular warehouse containing several storage compartments.
+
+The robot begins its journey at the top-left compartment and initially moves towards the right. Whenever it reaches the warehouse boundary or a previously visited compartment, it turns 90 degrees clockwise and continues its journey.
+
+The robot must visit every compartment exactly once until all packages have been collected.
+
+Given the identification numbers of the packages stored in the warehouse, determine the order in which the robot collects them.
+
+Packages collected: 12 / 12
+
+1 2 3 4 8 12 11 10 9 5 6 7
+
+ResetPreviousNext
+
+Input Format
+
+The first line contains R and C.
+
+The next R lines contain C integers representing package identification numbers.
+
+Output Format
+
+Print the package identification numbers in the order in which the robot collects them.
+
+Sample Input 1:
+
+3 3
+1 2 3
+4 5 6
+7 8 9
+
+Sample Output 1:
+
+1 2 3 6 9 8 7 4 5
+
+Sample Input 2:
+
+3 4
+1 2 3 4
+5 6 7 8
+9 10 11 12
+
+Sample Output 2:
+
+1 2 3 4 8 12 11 10 9 5 6 7
+
+Sample Input 3:
+
+2 2
+10 20
+30 40
+
+Sample Output 3:
+
+10 20 40 30
+
+Constraints
+
+1 ≤ R, C ≤ 500
+
+−10⁹ ≤ arr[i][j] ≤ 10⁹
+
+Every position must be visited exactly once.
+
+Do not use an additional visited matrix.
+
+Expected time complexity: O(R × C).
+Expected auxiliary space complexity: O(1), excluding output storage.
+
+program:
+
+import java.util.*;
+class Main {
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int r=sc.nextInt();
+        int c=sc.nextInt();
+        int[][] arr=new int[r][c];
+        for(int i=0;i<r;i++)
+            for(int j=0;j<c;j++)
+                arr[i][j]=sc.nextInt();
+        int top=0,bottom=r-1,left=0,right=c-1;
+        int count=0,total=r*c;
+        while (count < total){
+            for(int j=left;j<=right && count<total;j++){
+                System.out.print(arr[top][j]+" ");
+                count++;
+            }
+            top++;
+            for (int i=top;i<=bottom && count<total;i++){
+                System.out.print(arr[i][right]+" ");
+                count++;
+            }
+            right--;
+            for(int j=right;j>=left && count<total;j--){
+                System.out.print(arr[bottom][j]+" ");
+                count++;
+            }
+            bottom--;
+            for(int i=bottom;i>=top && count<total;i--){
+                System.out.print(arr[i][left]+" ");
+                count++;
+            }
+            left++;
+        }
+    }
+}
+
+output
+
+3 4
+1 2 3 4
+5 6 7 8
+9 10 11 12
+1 2 3 4 8 12 11 10 9 5 6 7 
+
+4 5
+1 2 6 7 8
+9 3 2 6 3 
+9 4 0 2 4 
+3 1 7 2 9
+1 2 6 7 8 3 4 9 2 7 1 3 9 9 3 2 6 2 0 4 
+
+3)
+
+The International Art Exhibition
+Concepts: Matrix rotation and in-place modification.
+Problem Statement
+An artist named Leonardo creates a digital painting using a square arrangement of colored tiles. Each tile is represented by an integer identifying its color.
+During an international exhibition, the event coordinator, Samantha, discovers that the painting must be displayed after turning it exactly 90 degrees in the clockwise direction.
+Since the digital display system has limited memory, the technical team cannot create another painting of the same size. Instead, they must rearrange the tiles within the existing display.
+Given the original painting, help the technical team generate the modified arrangement.
+Input Format
+The first line contains an integer N.
+The next N lines contain N integers representing the painting.
+Output Format
+Print the painting after rotating it 90 degrees clockwise.
+Sample Input 1:
+3
+1 2 3
+4 5 6
+7 8 9
+Sample Output 1:
+7 4 1
+8 5 2
+9 6 3
+Sample Input 2:
+2
+1 2
+3 4
+Sample Output 2:
+3 1
+4 2
+Sample Input 3:
+1
+10
+Sample Output 3:
+10
+Constraints
+
+* 1 ≤ N ≤ 500
+* −10⁹ ≤ arr[i][j] ≤ 10⁹
+* Do not create an additional matrix.
+* The rotation must be performed in place.
+* Expected time complexity: O(N²).
+* Expected auxiliary space complexity: O(1).
+
+program
+
+import java.util.*;
+class Main{
+     static void main(String[]args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int[][]arr=new int[n][n];
+        for(int i=0;i<n;i++)
+            for(int j=0;j<n;j++)
+                arr[i][j]=sc.nextInt();
+        for(int i=0;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                int temp=arr[i][j];
+                arr[i][j]=arr[j][i];
+                arr[j][i]=temp;
+            }
+        }
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n/2;j++){
+                int temp=arr[i][j];
+                arr[i][j]=arr[i][n-1-j];
+                arr[i][n-1-j]=temp;
+            }
+        }
+        for(int i=0;i<n;i++){
+            for(int j=0;j<n;j++)
+                System.out.print(arr[i][j]+" ");
+            System.out.println();
+        }
+    }
+}
+
+output
+
+3
+1 2 3
+4 5 6
+7 8 9
+7 4 1 
+8 5 2 
+9 6 3 
