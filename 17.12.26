@@ -1,0 +1,81 @@
+17/12/26
+Task:
+
+1)The Supermarket Sales Investigation
+
+Problem Statement
+
+Jennifer manages a supermarket named FreshMart, where the daily sales amounts are recorded continuously throughout the month. During a monthly review, her financial advisor, Karthik, suggests identifying the days on which the supermarket performed better than its overall average.
+
+Jennifer wants to know how many days generated sales strictly greater than the average sales amount and how much revenue was collectively generated on those particular days. She also wants to display the average daily sales amount as part of the financial report.
+
+Given the sales records for N consecutive days, help Jennifer generate the required report.
+
+Input Format
+
+The first line contains an integer N representing the number of days.
+
+The second line contains N space-separated integers representing daily sales amounts.
+
+Output Format
+
+Print the average sales amount rounded to two decimal places, the number of days exceeding the average, and the total sales generated on those days, separated by spaces.
+
+Sample Input 1:
+5
+100 200 300 400 500
+
+Sample Output 1:
+300.00 2 900
+
+Sample Input 2:
+4
+50 50 50 50
+
+Sample Output 2:
+50.00 0 0
+
+Sample Input 3:
+5
+10 20 30 40 60
+
+Sample Output 3:
+32.00 2 100
+
+
+program
+
+import java.util.*;
+class Main{
+    public static void main(String[] args) {
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int arr[]=new int[n];
+        for(int i=0;i<n;i++)
+        arr[i]=sc.nextInt();
+        int total=0;
+        for(int i=0;i<n;i++){
+            total=total+arr[i];
+        }
+        double avg=(double)total/n;
+        int count=0;
+        int abovetotal=0;
+        for(int i=0;i<n;i++){
+            if(arr[i]>avg){
+                count++;
+                abovetotal+=arr[i];
+            }       
+        }
+         System.out.printf("%.2f",avg);
+        System.out.println(count);
+        System.out.println(abovetotal);
+    }    
+}
+
+output
+
+5
+100 200 300 400 500
+300
+2
+900
