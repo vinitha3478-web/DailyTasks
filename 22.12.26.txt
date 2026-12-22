@@ -1,0 +1,475 @@
+1)
+
+Problem 1: The International Travel Expense Management System
+Difficulty: Intermediate
+
+Concepts: Method overloading, different numbers of parameters, return values and conditional statements.
+
+Problem Statement
+An international travel agency managed by Mr. Christopher provides customized travel packages for individuals, families and corporate organizations.
+
+The travel expenses vary depending on the services selected by customers. Some customers require only transportation, while others require accommodation and food arrangements.
+
+The agency charges ₹12 per kilometre for transportation, ₹1500 per day for accommodation and ₹500 per person per day for food.
+
+Customers whose total travel expenses reach or exceed ₹10000 receive a 10% discount on their entire travel expense.
+
+The travel coordinator, Ananya, wants to develop a unified expense calculation system that accepts different combinations of travel requirements without maintaining separate method names for each package.
+
+Given the travel requirements, calculate the original travel expense, discount and final payable amount.
+
+Class and Method Requirements
+Define a class named TravelExpense.
+
+Implement the following overloaded methods:
+
+double calculateExpense(int distance) – Calculates transportation expenses.
+
+double calculateExpense(int distance, int days) – Calculates transportation and accommodation expenses.
+
+double calculateExpense(int distance, int days, int persons) – Calculates transportation, accommodation and food expenses.
+
+Additional methods:
+
+double calculateDiscount(double amount)
+
+double calculateFinalAmount(double amount)
+
+Input Format
+The first line contains an integer T representing the package type.
+
+T = 1: Transportation only.
+
+T = 2: Transportation and accommodation.
+
+T = 3: Transportation, accommodation and food.
+
+The second line contains the corresponding parameters.
+
+Output Format
+The first line contains the original travel expense.
+
+The second line contains the discount amount.
+
+The third line contains the final payable amount.
+
+Display all monetary values rounded to two decimal places.
+
+Sample Input 1:
+
+1
+100
+
+Sample Output 1:
+
+1200.00
+0.00
+1200.00
+
+Sample Input 2:
+
+2
+200 3
+
+Sample Output 2:
+
+6900.00
+0.00
+6900.00
+
+Sample Input 3:
+
+3
+300 4 2
+
+Sample Output 3:
+
+13600.00
+1360.00
+12240.00
+
+Sample Input 4:
+
+1
+1000
+
+Sample Output 4:
+
+12000.00
+1200.00
+10800.00
+
+Sample Input 5:
+
+2
+500 4
+
+Sample Output 5:
+
+12000.00
+1200.00
+10800.00
+
+Sample Input 6:
+
+3
+250 2 4
+
+Sample Output 6:
+
+10000.00
+1000.00
+9000.00
+
+Constraints
+1 ≤ T ≤ 3
+
+1 ≤ distance ≤ 10000
+
+1 ≤ days ≤ 365
+
+1 ≤ persons ≤ 100
+
+All three expense calculation methods must have the same name.
+
+Discount calculation must be performed using a separate method.
+
+Accommodation charges are calculated per day, not per person.
+
+Expected time complexity: O(1).
+
+Expected auxiliary space complexity: O(1).
+
+program
+
+
+import java.util.*;
+class TravelExpense {
+    double calculateExpense(int distance){
+        return distance*12;
+    }
+    double calculateExpense(int distance,int days){
+        return(distance*12)+(days*1500);
+    }
+    double calculateExpense(int distance,int days,int person){
+        return(distance*12)+(days*1500)+(days*person*500);
+    }
+    double calculateDiscount(double amount){
+        if(amount>=10000)
+            return amount*0.10;
+        return 0;
+    }
+    double calculateFinalAmount(double amount){
+        return amount-calculateDiscount(amount);
+    }
+    public static void main(String arg[]){
+        Scanner sc=new Scanner(System.in);
+        TravelExpense te=new TravelExpense();
+        int ch=sc.nextInt();
+        double tot=0;
+        switch(ch){
+            case 1:
+                int d1=sc.nextInt();
+                tot=te.calculateExpense(d1);
+                break;
+            case 2:
+                int d2=sc.nextInt();
+                int days2=sc.nextInt();
+                tot=te.calculateExpense(d2,days2);
+                break;
+            case 3:
+                int d3=sc.nextInt();
+                int days3=sc.nextInt();
+                int p=sc.nextInt();
+                tot=te.calculateExpense(d3,days3,p);
+                break;
+        }
+        double disc=te.calculateDiscount(tot);
+        double fin=te.calculateFinalAmount(tot);
+        System.out.printf("%.2f\n",tot);
+        System.out.printf("%.2f\n",disc);
+        System.out.printf("%.2f\n",fin);
+    }
+}
+
+output
+
+3         //Travel type
+300 4 2    //distance,days,person
+13600.00    //total amount
+1360.00     //discount
+12240.00    //final amount
+
+
+2    //traveltype2
+500 4  //distance,days
+12000.00
+1200.00
+10800.00
+
+
+Problem 3: The Professional Recruitment Evaluation System
+Difficulty: Intermediate to Advanced
+
+Concepts: Method overloading, primitive parameters, object parameters and arrays.
+
+Problem Statement
+A multinational software organization managed by Dr. Fernandez conducts recruitment examinations through different assessment formats.
+
+Some candidates participate only in a technical examination, while others attend both technical and communication examinations. Experienced candidates undergo an additional practical assessment.
+
+The recruitment department follows different evaluation policies depending on the assessment format.
+
+Assessment format
+
+Final score calculation
+
+Technical examination only
+
+Technical score
+
+Technical and communication
+
+70% technical + 30% communication
+
+Technical, communication and practical
+
+50% technical + 20% communication + 30% practical
+
+For group assessments, the organization calculates the arithmetic mean of all participating candidates' final scores.
+
+Candidates or groups obtaining a final score of at least 85 are classified as Excellent, those obtaining at least 70 are classified as Selected, those obtaining at least 50 are classified as Waiting List, and the remaining candidates are classified as Rejected.
+
+The recruitment coordinator, Pavithra, wants to process all assessment formats using a unified evaluation method.
+
+Class and Method Requirements
+Class: Candidate
+
+Instance variables:
+
+String candidateName
+
+double finalScore
+
+Constructor:
+
+- Candidate(String candidateName, double finalScore)
+
+Class: RecruitmentEvaluator
+
+Overloaded methods:
+
+double evaluate(int technical)
+
+double evaluate(int technical, int communication)
+
+double evaluate(int technical, int communication, int practical)
+
+double evaluate(Candidate[] candidates)
+
+Additional method:
+
+- String determineStatus(double score)
+
+Input Format
+The first line contains an integer T representing the assessment format.
+
+T = 1: Technical score.
+
+T = 2: Technical and communication scores.
+
+T = 3: Technical, communication and practical scores.
+
+T = 4: An integer N followed by N lines containing candidate names and their previously calculated final scores.
+
+Output Format
+The first line contains the final score rounded to two decimal places.
+
+The second line contains the recruitment status.
+
+Sample Input 1:
+
+1
+90
+
+Sample Output 1:
+
+90.00
+Excellent
+
+Sample Input 2:
+
+2
+80 60
+
+Sample Output 2:
+
+74.00
+Selected
+
+Sample Input 3:
+
+3
+90 80 70
+
+Sample Output 3:
+
+82.00
+Selected
+
+Sample Input 4:
+
+4
+3
+Arun 80
+Meera 90
+David 100
+
+Sample Output 4:
+
+90.00
+Excellent
+
+Sample Input 5:
+
+3
+50 40 60
+
+Sample Output 5:
+
+51.00
+Waiting List
+
+Sample Input 6:
+
+4
+4
+John 30
+Sophia 40
+Kevin 50
+Priya 60
+
+Sample Output 6:
+
+45.00
+Rejected
+
+Constraints
+1 ≤ T ≤ 4
+
+1 ≤ N ≤ 10⁵
+
+0 ≤ assessmentScore ≤ 100
+
+0 ≤ finalScore ≤ 100
+
+Candidate names contain English letters only.
+
+All four overloaded methods must be implemented.
+
+Group assessments must use an array of Candidate objects.
+
+Recruitment status must be determined using the unrounded final score.
+
+Expected time complexity: O(N) for group assessments and O(1) for individual assessments.
+
+
+program
+
+import java.util.*;
+class Candidate{
+    String candidateName;
+    double finalScore;
+    Candidate(String candidateName,double finalScore){
+        this.candidateName=candidateName;
+        this.finalScore=finalScore;
+    }
+}
+class RecruitmentEvaluator{
+    double evaluate(int technical){
+        return technical;
+    }
+    double evaluate(int technical,int communication){
+        return technical*0.7+communication*0.3;
+    }
+    double evaluate(int technical,int communication,int practical){
+        return technical*0.5+communication*0.2+practical*0.3;
+    }
+    double evaluate(Candidate[] candidates){
+        double total=0;
+        for(int i=0;i<candidates.length;i++){
+            total=total+candidates[i].finalScore;
+        }
+        return total/candidates.length;
+    }
+    String determineStatus(double score){
+        if(score>=85)
+            return "Excellent";
+        else if(score>=70)
+            return "Selected";
+        else if(score>=50)
+            return "Waiting List";
+        else
+            return "Rejected";
+    }
+}
+public class Main{
+    public static void main(String[] args){
+        Scanner sc = new Scanner(System.in);
+        RecruitmentEvaluator obj = new RecruitmentEvaluator();
+        int t = sc.nextInt();
+        double score = 0;
+
+        if (t==1){
+            int technical=sc.nextInt();
+            score=obj.evaluate(technical);
+        }
+        else if(t==2){
+            int technical=sc.nextInt();
+            int communication=sc.nextInt();
+            score=obj.evaluate(technical,communication);
+        }
+        else if(t==3){
+            int technical=sc.nextInt();
+            int communication=sc.nextInt();
+            int practical=sc.nextInt();
+            score=obj.evaluate(technical,communication,practical);
+        }
+        else if(t==4){
+            int n=sc.nextInt();
+            Candidate[] candidates=new Candidate[n];
+            for(int i=0;i<n;i++){
+                String name=sc.next();
+                double marks=sc.nextDouble();
+                candidates[i]=new Candidate(name, marks);
+            }
+            score=obj.evaluate(candidates);
+        }
+
+        System.out.printf("%.2f\n", score);
+        System.out.println(obj.determineStatus(score));
+    }
+}
+
+output
+
+4
+3
+vini
+30
+nimi
+40
+kini
+50
+40.00
+Rejected
+
+3   //type
+50  //technical
+40  //communication
+60  //practical
+51.00
+Waiting List
+
+
+
